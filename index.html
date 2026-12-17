@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linga Seva: Working Prototype (Full Page)</title>
+<meta name="claude:search" content="Working prototype of the Linga Seva volunteering landing page: a full-screen hero with rotating temple images, a quote with an inline video, a five-slide experience slider, an All you need to know section with four overlapping cards, a seva-dates picker that opens in a side sheet or bottom sheet, an expanding application-process section and a pinned horizontal sevakas section. Warm cream, burnt orange and deep brown tones. Also called a landing page or microsite.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="top">
+
+<!-- 1. HERO -->
+<section class="hero" id="s-hero" aria-label="Linga Seva">
+  <div class="hero__bgs" aria-hidden="true">
+    <div class="hero__bg hero__bg--0 is-on"><img src="img/hero_new.jpg" alt=""></div>
+    <div class="hero__bg hero__bg--1"><img src="img/hero_new.jpg" alt=""></div>
+    <div class="hero__bg hero__bg--2"><img src="img/hero_new.jpg" alt=""></div>
+  </div>
+  <div class="hero__tint" aria-hidden="true"></div>
+  <div class="hero__stack">
+    <div class="hero__head rise">
+      <h1 class="hero__title">Linga Seva</h1>
+      <p class="hero__lead">Volunteer at the abode of Linga Bhairavi and experience her unbounded grace.</p>
+    </div>
+    <div class="hero__foot">
+      <div class="hero__info rise">
+        <div class="hero__item">
+          <img src="img/hero_icon_gift.svg" alt="" width="40" height="40">
+          <p>Pre-Requisite -<br>Inner Engineering Completion</p>
+        </div>
+        <span class="hero__div" aria-hidden="true"></span>
+        <div class="hero__item">
+          <img src="img/hero_icon_cal.svg" alt="" width="40" height="40">
+          <p>Fixed Duration -<br class="d-br"> 18 Days</p>
+        </div>
+      </div>
+      <a class="btn btn--accent rise" href="#s-dates" data-open-sheet><span>register now</span><img src="img/arrow_white.svg" alt="" width="18" height="18"></a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. QUOTE + VIDEO -->
+<section class="quote" id="s-quote" aria-label="Quote">
+  <figure class="quote__text">
+    <img class="quote__mark" src="img/m_quote_mark.svg" alt="" width="75" height="40">
+    <blockquote>The best way to approach Dhyanalinga is with a sense of offering. This is not about offering something in return for something else, but making yourself into an offering. In offering yourself to the Divine, you become the Divine.</blockquote>
+    <img class="quote__sign" src="img/signature.svg" alt="Sadhguru" width="133" height="63">
+  </figure>
+  <div class="video" id="video" data-state="idle">
+    <img class="video__poster" src="img/quote.jpg" alt="Sadhguru speaking about Dhyanalinga">
+    <video class="video__el" id="videoEl" playsinline preload="none" hidden></video>
+    <p class="video__sub"><span>I didn’t build these place for myself.</span><span>I build these places for people.</span></p>
+    <button class="video__btn" id="videoBtn" type="button" aria-label="Play video">
+      <img class="i-play" src="img/play.svg" alt="" width="56" height="56">
+      <img class="i-pause" src="img/m_pause.svg" alt="" width="40" height="40">
+    </button>
+    <i class="video__bar" aria-hidden="true"><b></b></i>
+    <small class="video__note">Placeholder video</small>
+  </div>
+</section>
+
+<!-- 3. WHAT YOU WILL EXPERIENCE (slider) -->
+<section class="exp" id="s-exp" tabindex="0" aria-roledescription="carousel" aria-label="What you will experience">
+  <article class="exp__slide exp__slide--intro is-active" aria-label="1 of 5">
+    <div class="exp__box"><img src="img/s1.jpg" alt=""></div>
+    <div class="exp__text">
+      <p class="exp__kicker">what you will</p>
+      <h2 class="exp__big">experience</h2>
+    </div>
+  </article>
+  <article class="exp__slide exp__slide--a" aria-label="2 of 5">
+    <div class="exp__media"><img src="img/s2.jpg" alt=""></div><div class="exp__shade"></div>
+    <div class="exp__text">
+      <h3>Be in the Presence of Dhyanalinga</h3>
+      <p>Experience the powerful presence of Dhyanalinga, a consecrated energy form and<br class="d-br"> a live Guru.</p>
+    </div>
+  </article>
+  <article class="exp__slide exp__slide--b" aria-label="3 of 5">
+    <div class="exp__media"><img src="img/s3.jpg" alt=""></div><div class="exp__shade"></div>
+    <div class="exp__text">
+      <h3>Deepen Your Spiritual Experience</h3>
+      <p>Through Bhakti Sadhana, become more receptive to Dhyanalinga’s grace and explore new dimensions<br class="d-br"> of experience.</p>
+    </div>
+  </article>
+  <article class="exp__slide exp__slide--c" aria-label="4 of 5">
+    <div class="exp__media"><img src="img/s4.jpg" alt=""></div><div class="exp__shade"></div>
+    <div class="exp__text">
+      <h3>Transcend Your Limitations</h3>
+      <p>Immerse yourself in Karma Sadhana, offering yourself fully and accelerating your<br class="d-br"> spiritual growth.</p>
+    </div>
+  </article>
+  <article class="exp__slide exp__slide--d" aria-label="5 of 5">
+    <div class="exp__media"><img src="img/s5.jpg" alt=""></div><div class="exp__shade"></div>
+    <div class="exp__text">
+      <h3>Be Part of a Sacred Offering</h3>
+      <p>Support visitors and maintain the sanctity of the space through various activities, from daily preparations to keeping the premises clean.</p>
+    </div>
+  </article>
+  <button class="exp__arrow exp__prev" type="button" aria-label="Previous slide"><img src="img/angle_right.svg" alt="" width="62" height="62"></button>
+  <button class="exp__arrow exp__next" type="button" aria-label="Next slide"><img src="img/angle_right.svg" alt="" width="62" height="62"></button>
+  <div class="exp__bar" role="tablist" aria-label="Slides">
+    <button type="button" role="tab" aria-label="Slide 1"><i><b></b></i></button>
+    <button type="button" role="tab" aria-label="Slide 2"><i><b></b></i></button>
+    <button type="button" role="tab" aria-label="Slide 3"><i><b></b></i></button>
+    <button type="button" role="tab" aria-label="Slide 4"><i><b></b></i></button>
+    <button type="button" role="tab" aria-label="Slide 5"><i><b></b></i></button>
+  </div>
+</section>
+
+<!-- 4. ALL YOU NEED TO KNOW -->
+<section class="ayn" id="s-ayn" aria-label="All you need to know">
+  <div class="ayn__stage">
+    <h2 class="h-serif">all you need to know</h2>
+    <div class="ayn__cards" id="aynCards">
+      <article class="ayn-card is-active" data-d="0" tabindex="0">
+        <div class="ayn-card__icon ayn-card__icon--age"><img class="w" src="img/ayn_age_w.png" alt=""><img class="o" src="img/ayn_age_o.png" alt=""></div>
+        <h3>Age</h3>
+        <p>18 years and above</p>
+      </article>
+      <article class="ayn-card" data-d="1" tabindex="0">
+        <div class="ayn-card__icon ayn-card__icon--elig"><img class="w" src="img/ayn_elig_w.png" alt=""><img class="o" src="img/ayn_elig_o.png" alt=""></div>
+        <h3>Eligibility</h3>
+        <p>Inner Engineering completion and Shambhavi Mahamudra Kriya</p>
+      </article>
+      <article class="ayn-card" data-d="2" tabindex="0">
+        <div class="ayn-card__icon ayn-card__icon--dur"><img class="w" src="img/ayn_dur_w.png" alt=""><img class="o" src="img/ayn_dur_o.png" alt=""></div>
+        <h3>Seva Duration</h3>
+        <p>5 or 10 days</p>
+      </article>
+      <article class="ayn-card" data-d="3" tabindex="0">
+        <div class="ayn-card__icon ayn-card__icon--struct"><img class="w" src="img/ayn_struct_w.png" alt=""><img class="o" src="img/ayn_struct_o.png" alt=""></div>
+        <h3>Seva Structure</h3>
+        <p>5 Days: Karma Sadhana<br><br>10 Days: Orientation, silence &amp; Karma Sadhana</p>
+      </article>
+    </div>
+  </div>
+  <div class="ayn-m" id="aynM">
+    <div class="ayn-m__stage">
+      <h2 class="h-serif">all you need to know</h2>
+      <img class="ayn-m__photo" src="img/m_ayn_photo.jpg" alt="">
+      <div class="ayn-m__panel">
+        <img class="ayn-m__bg" src="img/m_ayn_panel.png" alt="">
+        <div class="ayn-m__row" style="--t:30px;--g:6px;--ih:133px"><div class="ayn-m__txt"><h3>Age</h3><p>18 years and above</p></div><div style="--it:13.5px" class="ayn-m__ic"><img src="img/m_ayn_i1.png" alt=""></div><i class="ayn-m__ln" style="top:132px"></i></div>
+        <div class="ayn-m__row" style="--t:171px;--g:6px"><div class="ayn-m__txt"><h3>Eligibility</h3><p>Inner Engineering completion &amp; Shambhavi Mahamudra Kriya</p></div><div style="--it:154.5px" class="ayn-m__ic"><img src="img/m_ayn_i2.png" alt=""></div><i class="ayn-m__ln" style="top:273px"></i></div>
+        <div class="ayn-m__row" style="--t:323px;--g:7px"><div class="ayn-m__txt"><h3>Seva Duration</h3><p>5 or 10 days</p></div><div style="--it:296.5px" class="ayn-m__ic"><img src="img/m_ayn_i3.png" alt=""></div><i class="ayn-m__ln" style="top:407px"></i></div>
+        <div class="ayn-m__row" style="--t:457px;--g:6px"><div class="ayn-m__txt"><h3>Seva Structure</h3><p><b>5 Days:</b> Karma Sadhana<br><b>10 Days:</b> Orientation, silence &amp; Karma Sadhana</p></div><div style="--it:441px" class="ayn-m__ic ayn-m__ic--s"><img src="img/m_ayn_i4.png" alt=""></div></div>
+              </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CHOOSE SEVA DATES -->
+<section class="dates" id="s-dates" aria-label="Choose seva dates">
+  <div class="dates__img"><picture><source media="(max-width:1023px)" srcset="img/n/dm_img.png"><img src="img/dates.jpg" alt=""></picture></div>
+  <div class="dates__panel">
+    <div class="dates__inner">
+      <div class="dates__head">
+        <p class="dates__kicker">choose your</p>
+        <h2 class="h-serif">seva dates</h2>
+      </div>
+      <p class="dates__lead">Lorem ipsum is the standard placeholder or dummy text used widely in graphic design, publishing, and web development. <span class="d-only">It serves as a visual filler to show how a layout, font, or typeface will look before the final content is ready.</span></p>
+      <button class="btn btn--white" type="button" id="openSheet"><span>explore dates</span><img src="img/arrow_dark.svg" alt="" width="18" height="18"></button>
+    </div>
+  </div>
+</section>
+
+<!-- 6. APPLICATION PROCESS -->
+<section class="app" id="s-app" aria-label="Application process">
+  <div class="app__inner">
+    <h2 class="h-serif">application process</h2>
+    <div class="app__cards" id="appCards">
+      <article class="app-card is-open" tabindex="0">
+        <div class="app-card__top"><span class="app-card__no">01</span><span class="app-card__name">Interest Form</span></div>
+        <div class="app-card__body"><h3>Interest Form</h3><p>Express your interest <a class="app-link" href="#" data-prototype-link>here</a>.</p></div>
+        <img class="app-card__icon app-card__icon--1" src="img/app_icon1.svg" alt="">
+      </article>
+      <article class="app-card" tabindex="0">
+        <div class="app-card__top"><span class="app-card__no">02</span><span class="app-card__name">Profile Form</span></div>
+        <div class="app-card__body"><h3>Profile Form</h3><p>Tell us more about yourself.</p></div>
+        <img class="app-card__icon app-card__icon--2" src="img/app_icon2.svg" alt="">
+      </article>
+      <article class="app-card" tabindex="0">
+        <div class="app-card__top"><span class="app-card__no">03</span><span class="app-card__name">Video Call</span></div>
+        <div class="app-card__body"><h3>Video Call</h3><p>Get in touch with a volunteer<br>(applicable when stay duration is more than 14 days)</p></div>
+        <img class="app-card__icon app-card__icon--3" src="img/app_icon3.svg" alt="">
+      </article>
+      <article class="app-card" tabindex="0">
+        <div class="app-card__top"><span class="app-card__no">04</span><span class="app-card__name">Confirmation</span></div>
+        <div class="app-card__body"><h3>Confirmation</h3><p>Receive a confirmation email.</p></div>
+        <img class="app-card__icon app-card__icon--4" src="img/app_icon4.svg" alt="">
+      </article>
+    </div>
+    <p class="app__note"><b>Note:</b> <i>Completing Inner Engineering is a mandatory prerequisite for Linga Seva.</i></p>
+  </div>
+</section>
+
+<!-- 7. WHAT DHYANALINGA SEVAKAS DO -->
+<section class="svk" id="s-svk" aria-label="What Dhyanalinga sevakas do">
+  <div class="svk__pin">
+    <div class="svk__tex" aria-hidden="true"></div>
+    <div class="svk__content">
+      <header class="svk__head">
+        <p class="svk__kicker">What</p>
+        <h2 class="svk__title">dhyanalinga sevakas do</h2>
+      </header>
+      <div class="svk__view" id="svkView" tabindex="0" aria-label="Tap to see the next seva">
+        <div class="svk__track" id="svkTrack">
+          <article class="svk-card is-active">
+            <div class="svk-card__img svk-card__img--1"><img src="img/sv1.jpg" alt=""></div>
+            <div class="svk-card__txt"><h3>Visitor Guidance</h3><p>Help manage visitors and guide devotees<br class="d-br"> within the temple.</p></div>
+          </article>
+          <article class="svk-card">
+            <div class="svk-card__img svk-card__img--2"><img src="img/sv2.jpg" alt=""></div>
+            <div class="svk-card__txt"><h3>Sacred Space Care</h3><p>Maintain temple cleanliness and sanctity<br class="d-br"> through regular cleaning.</p></div>
+          </article>
+          <article class="svk-card">
+            <div class="svk-card__img svk-card__img--3"><img src="img/sv3.jpg" alt=""></div>
+            <div class="svk-card__txt"><h3>Seva &amp; Preparations</h3><p>Assist with mala making, material arrangements, and shifting supplies.</p></div>
+          </article>
+          <article class="svk-card">
+            <div class="svk-card__img svk-card__img--4"><img src="img/sv4.jpg" alt=""></div>
+            <div class="svk-card__txt"><h3>Ritual Support</h3><p>Support Bhairagini Maas with rituals and<br class="d-br"> temple ceremonies.</p></div>
+          </article>
+        </div>
+      </div>
+      <div class="svk__dots" id="svkDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!--NEW-SECTIONS-->
+<!-- 8. STORIES FROM THE SEVAKAS -->
+<section class="st" id="s-stories" aria-label="Stories from the sevakas">
+  <header class="st__head"><p class="sec-k">Stories from</p><h2 class="sec-t">the sevakas</h2></header>
+  <div class="st__stage" id="stStage">
+    <article class="st-c st-c--bg" data-i="0" data-play="1">
+      <div class="st-c__img"><img src="img/n/st_bg.png" alt="" loading="lazy"></div>
+      <div class="st-c__shade"></div>
+      <button class="st-c__play" type="button" aria-label="Play story"><img src="img/n/st_play1.svg" alt="" width="56" height="56"></button>
+      <div class="st-c__txt"><h3>Mouni Roy</h3><p class="st-c__tag">Linga Seva Sevaka,<br>- Coimbatore.</p><p class="st-c__body">Lorem ipsum dolor sit amet consectetur. Natoque tristique magna faucibus morbi dictum volutpat. Ornare erat vehicula cursus nunc tortor aenean.</p></div>
+    </article>
+    <article class="st-c st-c--k" data-i="1" data-play="1">
+      <div class="st-c__img"><img src="img/n/st_k.jpg" alt="" loading="lazy"></div>
+      <div class="st-c__shade"></div>
+      <button class="st-c__play" type="button" aria-label="Play story"><img src="img/n/st_play1.svg" alt="" width="56" height="56"></button>
+      <div class="st-c__txt"><h3>Kangana Ranaut</h3><p class="st-c__tag">Linga Seva Sevaka,<br>- Coimbatore.</p><p class="st-c__body">Lorem ipsum dolor sit amet consectetur. Natoque tristique magna faucibus morbi dictum volutpat. Ornare erat vehicula cursus nunc tortor aenean.</p></div>
+    </article>
+    <article class="st-c st-c--t" data-i="2" data-play="0">
+      <div class="st-c__img"><img src="img/n/st_t.jpg" alt="" loading="lazy"></div>
+      <div class="st-c__shade"></div>
+      
+      <div class="st-c__txt"><h3>Aravindh &amp; Geetha</h3><p class="st-c__tag">Bhutha Shuddi Vivaha,<br>- Gobichettipalayam.</p><p class="st-c__body">Lorem ipsum dolor sit amet consectetur. Natoque tristique magna faucibus morbi dictum volutpat. Ornare erat vehicula cursus nunc tortor aenean.</p></div>
+    </article>
+    <article class="st-c st-c--bg" data-i="3" data-play="0">
+      <div class="st-c__img"><img src="img/n/st_bg.png" alt="" loading="lazy"></div>
+      <div class="st-c__shade"></div>
+      
+      <div class="st-c__txt"><h3>Cibi &amp; Reenu</h3><p class="st-c__tag">Bhutha Shuddi Vivaha,<br>- Coimbatore.</p><p class="st-c__body">Lorem ipsum dolor sit amet consectetur. Natoque tristique magna faucibus morbi dictum volutpat. Ornare erat vehicula cursus nunc tortor aenean.</p></div>
+    </article>
+    <article class="st-c st-c--k" data-i="4" data-play="0">
+      <div class="st-c__img"><img src="img/n/st_k.jpg" alt="" loading="lazy"></div>
+      <div class="st-c__shade"></div>
+      
+      <div class="st-c__txt"><h3>Santhosh &amp; Vasha</h3><p class="st-c__tag">Bhutha Shuddi Vivaha,<br>- Coimbatore.</p><p class="st-c__body">Lorem ipsum dolor sit amet consectetur. Natoque tristique magna faucibus morbi dictum volutpat. Ornare erat vehicula cursus nunc tortor aenean.</p></div>
+    </article>
+    <article class="st-c st-c--t" data-i="5" data-play="0">
+      <div class="st-c__img"><img src="img/n/st_t.jpg" alt="" loading="lazy"></div>
+      <div class="st-c__shade"></div>
+      
+      <div class="st-c__txt"><h3>Sathish &amp; Vinitha</h3><p class="st-c__tag">Bhutha Shuddi Vivaha,<br>- Salem.</p><p class="st-c__body">Lorem ipsum dolor sit amet consectetur. Natoque tristique magna faucibus morbi dictum volutpat. Ornare erat vehicula cursus nunc tortor aenean.</p></div>
+    </article>
+    <article class="st-c st-c--bg" data-i="6" data-play="0">
+      <div class="st-c__img"><img src="img/n/st_bg.png" alt="" loading="lazy"></div>
+      <div class="st-c__shade"></div>
+      
+      <div class="st-c__txt"><h3>Gowtham &amp; Asha</h3><p class="st-c__tag">Bhutha Shuddi Vivaha,<br>- Gobichettipalayam.</p><p class="st-c__body">Lorem ipsum dolor sit amet consectetur. Natoque tristique magna faucibus morbi dictum volutpat. Ornare erat vehicula cursus nunc tortor aenean.</p></div>
+    </article>
+    <article class="st-c st-c--k" data-i="7" data-play="1">
+      <div class="st-c__img"><img src="img/n/st_k.jpg" alt="" loading="lazy"></div>
+      <div class="st-c__shade"></div>
+      <button class="st-c__play" type="button" aria-label="Play story"><img src="img/n/st_play1.svg" alt="" width="56" height="56"></button>
+      <div class="st-c__txt"><h3>Kangana Ranaut</h3><p class="st-c__tag">Linga Seva Sevaka,<br>- Coimbatore.</p><p class="st-c__body">Lorem ipsum dolor sit amet consectetur. Natoque tristique magna faucibus morbi dictum volutpat. Ornare erat vehicula cursus nunc tortor aenean.</p></div>
+    </article>
+    <article class="st-c st-c--t" data-i="8" data-play="1">
+      <div class="st-c__img"><img src="img/n/st_t.jpg" alt="" loading="lazy"></div>
+      <div class="st-c__shade"></div>
+      <button class="st-c__play" type="button" aria-label="Play story"><img src="img/n/st_play1.svg" alt="" width="56" height="56"></button>
+      <div class="st-c__txt"><h3>Tamannah Bhatia</h3><p class="st-c__tag">Linga Seva Sevaka,<br>- Coimbatore.</p><p class="st-c__body">Lorem ipsum dolor sit amet consectetur. Natoque tristique magna faucibus morbi dictum volutpat. Ornare erat vehicula cursus nunc tortor aenean.</p></div>
+    </article>
+  </div>
+  <div class="car-nav st-nav" id="stNav"><div class="car-nav__track"><i id="stFill"></i></div><button class="car-nav__btn is-off" type="button" id="stPrev" aria-label="Previous story"><img src="img/n/chev_l.svg" alt=""></button><button class="car-nav__btn car-nav__btn--w" type="button" id="stNext" aria-label="Next story"><img src="img/n/chev_r.svg" alt=""></button></div>
+</section>
+
+<!-- 9. THROUGH THE YEARS -->
+<section class="yr" id="s-years" aria-label="Linga Seva through the years">
+  <div class="yr__tex" aria-hidden="true"></div>
+  <div class="yr__in">
+    <header class="yr__head"><p class="sec-k">Linga seva</p><h2 class="sec-t">through<br>the years</h2></header>
+    <div class="yr__grid">
+      <button class="yr-t yr-t--yr1" type="button" data-play="0" aria-label="View photo 1"><img src="img/n/yr1.jpg" alt="" loading="lazy"><span class="yr-t__play"><img src="img/n/play2.svg" alt="" width="20" height="20"></span></button>
+      <button class="yr-t yr-t--yr2" type="button" data-play="1" aria-label="Play video 2"><img src="img/n/yr2.png" alt="" loading="lazy"><span class="yr-t__play is-d"><img src="img/n/play2.svg" alt="" width="20" height="20"></span></button>
+      <button class="yr-t yr-t--yr3" type="button" data-play="0" aria-label="View photo 3"><img src="img/n/yr3.jpg" alt="" loading="lazy"><span class="yr-t__play"><img src="img/n/play2.svg" alt="" width="20" height="20"></span></button>
+      <button class="yr-t yr-t--yr4" type="button" data-play="1" aria-label="Play video 4"><img src="img/n/yr4.jpg" alt="" loading="lazy"><span class="yr-t__play is-d"><img src="img/n/play2.svg" alt="" width="20" height="20"></span></button>
+      <button class="yr-t yr-t--yr5" type="button" data-play="1" aria-label="Play video 5"><img src="img/n/yr5.png" alt="" loading="lazy"><span class="yr-t__play is-d"><img src="img/n/play2.svg" alt="" width="20" height="20"></span></button>
+      <button class="yr-t yr-t--yr6" type="button" data-play="0" aria-label="View photo 6"><img src="img/n/yr6.png" alt="" loading="lazy"><span class="yr-t__play"><img src="img/n/play2.svg" alt="" width="20" height="20"></span></button>
+      <button class="yr-t yr-t--yr7" type="button" data-play="1" aria-label="Play video 7"><img src="img/n/yr7.jpg" alt="" loading="lazy"><span class="yr-t__play is-d"><img src="img/n/play2.svg" alt="" width="20" height="20"></span></button>
+      <button class="yr-t yr-t--yr8" type="button" data-play="0" aria-label="View photo 8"><img src="img/n/yr8.jpg" alt="" loading="lazy"><span class="yr-t__play"><img src="img/n/play2.svg" alt="" width="20" height="20"></span></button>
+      <button class="yr-t yr-t--yrm_5 yr-t--m" type="button" data-play="0" aria-label="View photo 9"><img src="img/n/yrm_5.png" alt="" loading="lazy"><span class="yr-t__play"><img src="img/n/play2.svg" alt="" width="20" height="20"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 10. LIFE DURING LINGA SEVA -->
+<section class="lf" id="s-life" aria-label="Life during Linga Seva">
+  <div class="lf__in">
+    <header class="lf__head"><p class="sec-k">Life during</p><h2 class="sec-t">linga seva</h2></header>
+    <div class="lf__body">
+      <div class="lf__menu" role="tablist" aria-orientation="vertical">
+        <button class="lf-tab is-on" type="button" role="tab" aria-selected="true" data-i="0">Stays</button>
+        <button class="lf-tab" type="button" role="tab" aria-selected="false" data-i="1">Food</button>
+        <button class="lf-tab" type="button" role="tab" aria-selected="false" data-i="2">Safety</button>
+        <button class="lf-tab" type="button" role="tab" aria-selected="false" data-i="3">Environment / Ambience</button>
+        <button class="lf-tab" type="button" role="tab" aria-selected="false" data-i="4">Support</button>
+      </div>
+      <div class="lf__panel" id="lfPanel">
+        <div class="lf-p is-on" data-i="0" role="tabpanel">
+          <h3 class="lf-p__h">Dormitory stay is provided within the Yoga Center.</h3>
+          <div class="lf-p__view"><div class="lf-p__track"><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i2.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i3.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div></div></div>
+          <div class="car-nav lf-nav"><div class="car-nav__track"><i></i></div><button class="car-nav__btn is-off" type="button" data-dir="-1" aria-label="Previous"><img src="img/n/chev_l.svg" alt=""></button><button class="car-nav__btn car-nav__btn--w" type="button" data-dir="1" aria-label="Next"><img src="img/n/chev_r.svg" alt=""></button></div>
+        </div>
+        <div class="lf-p" data-i="1" role="tabpanel" hidden>
+          <h3 class="lf-p__h">Simple, wholesome vegetarian meals are served in the Ashram dining hall.</h3>
+          <div class="lf-p__view"><div class="lf-p__track"><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i2.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i3.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div></div></div>
+          <div class="car-nav lf-nav"><div class="car-nav__track"><i></i></div><button class="car-nav__btn is-off" type="button" data-dir="-1" aria-label="Previous"><img src="img/n/chev_l.svg" alt=""></button><button class="car-nav__btn car-nav__btn--w" type="button" data-dir="1" aria-label="Next"><img src="img/n/chev_r.svg" alt=""></button></div>
+        </div>
+        <div class="lf-p" data-i="2" role="tabpanel" hidden>
+          <h3 class="lf-p__h">A safe, well-looked-after environment with round-the-clock support for every sevaka.</h3>
+          <div class="lf-p__view"><div class="lf-p__track"><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i2.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i3.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div></div></div>
+          <div class="car-nav lf-nav"><div class="car-nav__track"><i></i></div><button class="car-nav__btn is-off" type="button" data-dir="-1" aria-label="Previous"><img src="img/n/chev_l.svg" alt=""></button><button class="car-nav__btn car-nav__btn--w" type="button" data-dir="1" aria-label="Next"><img src="img/n/chev_r.svg" alt=""></button></div>
+        </div>
+        <div class="lf-p" data-i="3" role="tabpanel" hidden>
+          <h3 class="lf-p__h">Be immersed in an atmosphere where sadhana is an integral part of daily life.</h3>
+          <div class="lf-p__view"><div class="lf-p__track"><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i2.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i3.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div></div></div>
+          <div class="car-nav lf-nav"><div class="car-nav__track"><i></i></div><button class="car-nav__btn is-off" type="button" data-dir="-1" aria-label="Previous"><img src="img/n/chev_l.svg" alt=""></button><button class="car-nav__btn car-nav__btn--w" type="button" data-dir="1" aria-label="Next"><img src="img/n/chev_r.svg" alt=""></button></div>
+        </div>
+        <div class="lf-p" data-i="4" role="tabpanel" hidden>
+          <h3 class="lf-p__h">Receive guidance and support from a team of Poornangas.</h3>
+          <div class="lf-p__view"><div class="lf-p__track"><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i2.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i3.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div></div></div>
+          <div class="car-nav lf-nav"><div class="car-nav__track"><i></i></div><button class="car-nav__btn is-off" type="button" data-dir="-1" aria-label="Previous"><img src="img/n/chev_l.svg" alt=""></button><button class="car-nav__btn car-nav__btn--w" type="button" data-dir="1" aria-label="Next"><img src="img/n/chev_r.svg" alt=""></button></div>
+        </div>
+      </div>
+      <div class="lf__acc">
+        <div class="lf-a is-on" data-i="0">
+          <button class="lf-a__hd" type="button" aria-expanded="true"><span class="lf-a__ic"><img src="img/n/lm_ic1.svg" alt=""></span><span class="lf-a__tx"><b>Stays</b><em>Dormitory stay is provided within the Yoga Center.</em></span><span class="lf-a__pm"><img class="p" src="img/n/lm_plus.svg" alt=""><img class="m" src="img/n/lm_minus.svg" alt=""></span></button>
+          <div class="lf-a__bd"><div class="lf-a__sc"><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i2.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i3.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div></div></div>
+        </div>
+        <div class="lf-a" data-i="1">
+          <button class="lf-a__hd" type="button" aria-expanded="false"><span class="lf-a__ic"><img src="img/n/lm_ic2.svg" alt=""></span><span class="lf-a__tx"><b>Food</b><em>Simple, wholesome vegetarian meals are served in the Ashram dining hall.</em></span><span class="lf-a__pm"><img class="p" src="img/n/lm_plus.svg" alt=""><img class="m" src="img/n/lm_minus.svg" alt=""></span></button>
+          <div class="lf-a__bd"><div class="lf-a__sc"><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i2.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i3.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div></div></div>
+        </div>
+        <div class="lf-a" data-i="2">
+          <button class="lf-a__hd" type="button" aria-expanded="false"><span class="lf-a__ic"><img src="img/n/lm_ic3.svg" alt=""></span><span class="lf-a__tx"><b>Safety</b><em>A safe, well-looked-after environment with round-the-clock support for every sevaka.</em></span><span class="lf-a__pm"><img class="p" src="img/n/lm_plus.svg" alt=""><img class="m" src="img/n/lm_minus.svg" alt=""></span></button>
+          <div class="lf-a__bd"><div class="lf-a__sc"><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i2.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i3.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div></div></div>
+        </div>
+        <div class="lf-a" data-i="3">
+          <button class="lf-a__hd" type="button" aria-expanded="false"><span class="lf-a__ic"><img src="img/n/lm_ic4.svg" alt=""></span><span class="lf-a__tx"><b>Environment / Ambience</b><em>Be immersed in an atmosphere where sadhana is an integral part of daily life.</em></span><span class="lf-a__pm"><img class="p" src="img/n/lm_plus.svg" alt=""><img class="m" src="img/n/lm_minus.svg" alt=""></span></button>
+          <div class="lf-a__bd"><div class="lf-a__sc"><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i2.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i3.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div></div></div>
+        </div>
+        <div class="lf-a" data-i="4">
+          <button class="lf-a__hd" type="button" aria-expanded="false"><span class="lf-a__ic"><img src="img/n/lm_ic5.svg" alt=""></span><span class="lf-a__tx"><b>Support</b><em>Receive guidance and support from a team of Poornangas.</em></span><span class="lf-a__pm"><img class="p" src="img/n/lm_plus.svg" alt=""><img class="m" src="img/n/lm_minus.svg" alt=""></span></button>
+          <div class="lf-a__bd"><div class="lf-a__sc"><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i2.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i3.png" alt="" loading="lazy"></div><div class="lf-c"><img src="img/n/lf_i1.png" alt="" loading="lazy"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. GLIMPSE + BANNER -->
+<section class="of" id="s-offer" aria-label="Ready to offer yourself?">
+  <div class="of__ph"><div><picture><source media="(max-width:1023px)" srcset="img/n/om3.jpg"><img src="img/n/of1.png" alt="" loading="lazy"></picture></div><div><picture><source media="(max-width:1023px)" srcset="img/n/om2.jpg"><img src="img/n/of2.png" alt="" loading="lazy"></picture></div><div><picture><source media="(max-width:1023px)" srcset="img/n/om1.jpg"><img src="img/n/of3.jpg" alt="" loading="lazy"></picture></div></div>
+  <div class="of__bn"><div class="of__in">
+    <h2 class="of__h">ready to<br>offer yourself?</h2>
+    <div class="of__r"><p>Lorem ipsum is a dummy text. Lorem ipsum is a dummy text. Lorem ipsum is a dummy text.</p><button class="btn btn--white" type="button"><span>I am interested</span></button></div>
+  </div></div>
+</section>
+
+<!-- 12. FAQ -->
+<section class="fq" id="s-faq" aria-label="Quick answers before booking">
+  <img class="fq__bg" src="img/n/faq_bg.png" alt="" aria-hidden="true">
+  <div class="fq__in">
+    <div class="fq__top"><header class="fq__head"><p class="sec-k">Quick answers</p><h2 class="sec-t">before booking</h2></header>
+      <label class="fq__search"><img src="img/n/faq_search.svg" alt="" width="24" height="24"><input type="search" id="fqSearch" placeholder="Search" aria-label="Search questions" autocomplete="off"></label></div>
+    <div class="fq__list" id="fqList">
+      <div class="fq-c fq-c--1 is-open">
+        <button class="fq-c__hd" type="button" aria-expanded="true"><span class="fq-c__ic fq-ic--1"><img src="img/n/faq_ic1.svg" alt=""></span><span class="fq-c__t">General Queries</span><img class="fq-c__pm" src="img/n/faq_plus.svg" alt="" width="24" height="24"></button>
+        <div class="fq-c__bd"><div class="fq-c__in">
+          <div class="fq-q is-open"><button class="fq-q__hd" type="button" aria-expanded="true"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+        </div></div>
+      </div>
+      <div class="fq-c fq-c--2">
+        <button class="fq-c__hd" type="button" aria-expanded="false"><span class="fq-c__ic fq-ic--2"><img src="img/n/faq_ic2.svg" alt=""></span><span class="fq-c__t">Registration &amp; Payments</span><img class="fq-c__pm" src="img/n/faq_plus.svg" alt="" width="24" height="24"></button>
+        <div class="fq-c__bd"><div class="fq-c__in">
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+        </div></div>
+      </div>
+      <div class="fq-c fq-c--3">
+        <button class="fq-c__hd" type="button" aria-expanded="false"><span class="fq-c__ic fq-ic--3"><img src="img/n/faq_ic3.svg" alt=""></span><span class="fq-c__t">Upgradation &amp; Cancellation</span><img class="fq-c__pm" src="img/n/faq_plus.svg" alt="" width="24" height="24"></button>
+        <div class="fq-c__bd"><div class="fq-c__in">
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+        </div></div>
+      </div>
+      <div class="fq-c fq-c--4">
+        <button class="fq-c__hd" type="button" aria-expanded="false"><span class="fq-c__ic fq-ic--5"><img src="img/n/faq_ic5.svg" alt=""></span><span class="fq-c__t">Accommodation &amp; Travel</span><img class="fq-c__pm" src="img/n/faq_plus.svg" alt="" width="24" height="24"></button>
+        <div class="fq-c__bd"><div class="fq-c__in">
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+        </div></div>
+      </div>
+      <div class="fq-c fq-c--5">
+        <button class="fq-c__hd" type="button" aria-expanded="false"><span class="fq-c__ic fq-ic--4"><img src="img/n/faq_ic4.svg" alt=""></span><span class="fq-c__t">Food</span><img class="fq-c__pm" src="img/n/faq_plus.svg" alt="" width="24" height="24"></button>
+        <div class="fq-c__bd"><div class="fq-c__in">
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+        </div></div>
+      </div>
+      <div class="fq-c fq-c--6">
+        <button class="fq-c__hd" type="button" aria-expanded="false"><span class="fq-c__ic fq-ic--6"><img src="img/n/faq_ic6.svg" alt=""></span><span class="fq-c__t">Medical Facilities</span><img class="fq-c__pm" src="img/n/faq_plus.svg" alt="" width="24" height="24"></button>
+        <div class="fq-c__bd"><div class="fq-c__in">
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+        </div></div>
+      </div>
+      <div class="fq-c fq-c--7">
+        <button class="fq-c__hd" type="button" aria-expanded="false"><span class="fq-c__ic fq-ic--7"><img src="img/n/faq_ic7.svg" alt=""></span><span class="fq-c__t">Miscellaneous</span><img class="fq-c__pm" src="img/n/faq_plus.svg" alt="" width="24" height="24"></button>
+        <div class="fq-c__bd"><div class="fq-c__in">
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+          <div class="fq-q"><button class="fq-q__hd" type="button" aria-expanded="false"><span>Lorem Ipsum is dummy text of the printing and typesetting industry.</span><img class="u" src="img/n/faq_up.svg" alt="" width="24" height="24"><img class="d" src="img/n/faq_down.svg" alt="" width="24" height="24"></button><div class="fq-q__bd"><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p></div></div>
+        </div></div>
+      </div>
+      <p class="fq__none" id="fqNone" hidden>No questions match your search.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13. OTHER WAYS TOWARDS KARMA SADHANA -->
+<section class="pt" id="s-path" aria-label="Other ways towards Karma Sadhana">
+  <div class="pt__in">
+    <header class="pt__head"><p class="sec-k">Other ways towards</p><h2 class="sec-t">karma sadhana</h2></header>
+    <div class="pt__view" id="ptView"><div class="pt__track" id="ptTrack">
+      <article class="pt-c"><div class="pt-c__hd"><img class="pt-c__im" src="img/n/pt1.png" alt="" loading="lazy"><div><p class="pt-c__tag">temple seva</p><h3>Devi Seva</h3></div></div><p class="pt-c__by">A potent 21-step Yogic practice for health, wellness, and complete inner wellbeing.</p><img class="pt-c__ln" src="img/n/pt_line.svg" alt=""><ul class="pt-c__dt"><li><img src="img/n/pt_cal.svg" alt="">Fixed Duration - 18 Days</li><li><img src="img/n/pt_shield.svg" alt="">Inner Engineering completion</li></ul><div class="pt-c__tg"><span>In-Person</span><span>Lorem</span><span>Lorem ipsum</span></div><div class="pt-c__ft"><button class="pt-c__btn" type="button">Know More</button></div></article>
+      <article class="pt-c"><div class="pt-c__hd"><img class="pt-c__im" src="img/n/pt2.png" alt="" loading="lazy"><div><p class="pt-c__tag">temple seva</p><h3>Adiyogi Arpanam</h3></div></div><p class="pt-c__by">An opportunity for gents to become available to Adiyogi’s grace through volunteering.</p><img class="pt-c__ln" src="img/n/pt_line.svg" alt=""><ul class="pt-c__dt"><li><img src="img/n/pt_cal.svg" alt="">Fixed Duration - 18 Days</li><li><img src="img/n/pt_shield.svg" alt="">Inner Engineering completion</li></ul><div class="pt-c__tg"><span>In-Person</span><span>Lorem</span><span>Lorem ipsum</span></div><div class="pt-c__ft"><button class="pt-c__btn" type="button">Know More</button></div></article>
+      <article class="pt-c"><div class="pt-c__hd"><img class="pt-c__im" src="img/n/pt3.png" alt="" loading="lazy"><div><p class="pt-c__tag">ASHRAM seva</p><h3>Prana Danam</h3></div></div><p class="pt-c__by">Volunteer at Linga Bhairavi to experience the unbounded grace of the Devi.</p><img class="pt-c__ln" src="img/n/pt_line.svg" alt=""><ul class="pt-c__dt"><li><img src="img/n/pt_cal.svg" alt="">Fixed Duration - 18 Days</li><li><img src="img/n/pt_shield.svg" alt="">Inner Engineering completion</li></ul><div class="pt-c__tg"><span>In-Person</span><span>Lorem</span><span>Lorem ipsum</span></div><div class="pt-c__ft"><button class="pt-c__btn" type="button">Know More</button></div></article>
+      <article class="pt-c"><div class="pt-c__hd"><img class="pt-c__im" src="img/n/pt1.png" alt="" loading="lazy"><div><p class="pt-c__tag">temple seva</p><h3>Devi Seva</h3></div></div><p class="pt-c__by">A potent 21-step Yogic practice for health, wellness, and complete inner wellbeing.</p><img class="pt-c__ln" src="img/n/pt_line.svg" alt=""><ul class="pt-c__dt"><li><img src="img/n/pt_cal.svg" alt="">Fixed Duration - 18 Days</li><li><img src="img/n/pt_shield.svg" alt="">Inner Engineering completion</li></ul><div class="pt-c__tg"><span>In-Person</span><span>Lorem</span><span>Lorem ipsum</span></div><div class="pt-c__ft"><button class="pt-c__btn" type="button">Know More</button></div></article>
+      <article class="pt-c"><div class="pt-c__hd"><img class="pt-c__im" src="img/n/pt2.png" alt="" loading="lazy"><div><p class="pt-c__tag">temple seva</p><h3>Adiyogi Arpanam</h3></div></div><p class="pt-c__by">An opportunity for gents to become available to Adiyogi’s grace through volunteering.</p><img class="pt-c__ln" src="img/n/pt_line.svg" alt=""><ul class="pt-c__dt"><li><img src="img/n/pt_cal.svg" alt="">Fixed Duration - 18 Days</li><li><img src="img/n/pt_shield.svg" alt="">Inner Engineering completion</li></ul><div class="pt-c__tg"><span>In-Person</span><span>Lorem</span><span>Lorem ipsum</span></div><div class="pt-c__ft"><button class="pt-c__btn" type="button">Know More</button></div></article>
+    </div></div>
+    <div class="car-nav pt-nav"><div class="car-nav__track"><i id="ptFill"></i></div><button class="car-nav__btn is-off" type="button" id="ptPrev" aria-label="Previous"><img src="img/n/pt_l.svg" alt=""></button><button class="car-nav__btn car-nav__btn--w" type="button" id="ptNext" aria-label="Next"><img src="img/n/pt_r.svg" alt=""></button></div>
+    <button class="btn btn--accent pt__all" type="button"><span>explore ALL sevas</span></button>
+  </div>
+</section>
+
+<!-- 14. NEED SUPPORT -->
+<section class="sp" id="s-support" aria-label="Need support?">
+  <div class="sp__in">
+    <h2 class="sp__h">need<br>support?</h2>
+    <div class="sp__card"><div class="sp__row"><img src="img/n/sup_mail.svg" alt="" width="44" height="44"><span>Email</span></div><a class="sp__mail" href="#s-support" onclick="return false">support@sadhguru.org</a></div>
+  </div>
+</section>
+
+<!--/NEW-SECTIONS-->
+
+</main>
+<!--FOOTER-->
+<!-- 15. FOOTER -->
+<footer class="ft" id="s-footer">
+  <div class="ft__bg" aria-hidden="true"><i class="ft__t1"></i><i class="ft__t2"></i></div>
+  <div class="ft__in">
+    <div class="ft__top"><img class="ft__logo" src="img/n/ft_logo.svg" alt="Isha"><div class="ft__soc"><a href="#s-footer" onclick="return false" aria-label="YouTube"><img src="img/n/ft_yt.svg" alt=""></a><a href="#s-footer" onclick="return false" aria-label="Instagram"><img src="img/n/ft_ig.svg" alt=""></a><a href="#s-footer" onclick="return false" aria-label="Facebook"><img src="img/n/ft_fb.svg" alt=""></a><a href="#s-footer" onclick="return false" aria-label="X"><img src="img/n/ft_x.svg" alt=""></a><a href="#s-footer" onclick="return false" aria-label="LinkedIn"><img src="img/n/ft_in.svg" alt=""></a></div></div>
+    <h2 class="ft__h">connect with us</h2>
+    <div class="ft__cols"><div class="ft__col"><div class="ft__i"><img src="img/n/ft_pin.svg" alt=""><p>India<br>Isha Yoga Centre,<br>Velliangiri Foothills,<br>Ishana Vihar Post,<br>Coimbatore, Tamil Nadu - 641114</p></div><div class="ft__i"><img src="img/n/ft_call.svg" alt=""><p>+91 8300083111,<br>04224283111,<br>04223583111</p></div><div class="ft__i ft__i--o"><img src="img/n/ft_hp.svg" alt=""><p>support.ishafoundation.org</p></div></div><div class="ft__col"><div class="ft__i"><img src="img/n/ft_pin.svg" alt=""><p>India<br>Isha Yoga Centre,<br>Velliangiri Foothills,<br>Ishana Vihar Post,<br>Coimbatore, Tamil Nadu - 641114</p></div><div class="ft__i"><img src="img/n/ft_call.svg" alt=""><p>+91 8300083111,<br>04224283111,<br>04223583111</p></div><div class="ft__i ft__i--o"><img src="img/n/ft_hp.svg" alt=""><p>support.ishafoundation.org</p></div></div><div class="ft__col"><div class="ft__i"><img src="img/n/ft_pin.svg" alt=""><p>India<br>Isha Yoga Centre,<br>Velliangiri Foothills,<br>Ishana Vihar Post,<br>Coimbatore, Tamil Nadu - 641114</p></div><div class="ft__i"><img src="img/n/ft_call.svg" alt=""><p>+91 8300083111,<br>04224283111,<br>04223583111</p></div><div class="ft__i ft__i--o"><img src="img/n/ft_hp.svg" alt=""><p>support.ishafoundation.org</p></div></div></div>
+    <div class="ft__bot"><p>© 1999 - 2024 Isha Foundation. All Rights Reserved.</p><nav class="ft__links"><a href="#s-footer" onclick="return false">support</a><b>|</b><a href="#s-footer" onclick="return false">contact us</a><b>|</b><a href="#s-footer" onclick="return false">terms</a><b>|</b><a href="#s-footer" onclick="return false">rules</a><b>|</b><a href="#s-footer" onclick="return false">privacy</a></nav></div>
+  </div>
+</footer>
+<!--/FOOTER-->
+
+<!-- DATE PICKER: side sheet (desktop) / bottom sheet (mobile) -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__scrim" data-close></div>
+  <aside class="sheet__panel" role="dialog" aria-modal="true" aria-label="Choose seva dates" tabindex="-1">
+    <header class="sheet__top">
+      <div class="sheet__nav">
+        <button type="button" id="shBack" aria-label="Back"><img src="img/sh_back.svg" alt="" width="18" height="18"></button>
+        <button type="button" data-close aria-label="Close"><img src="img/sh_close.svg" alt="" width="18" height="18"></button>
+      </div>
+      <div class="sheet__prog">
+        <span id="shStep">Step 1/2</span>
+        <div class="sheet__line" id="shLine"><i class="g"></i><img class="mid" src="img/sh_dot_on.svg" alt="" width="20" height="20"><i class="r"></i><img class="end" src="img/sh_dot_off.svg" alt="" width="16" height="16"></div>
+      </div>
+    </header>
+    <div class="sheet__body">
+      <div id="step1">
+        <section class="sheet__card sheet__card--months">
+          <p class="sheet__lbl">Select month</p>
+          <div class="months" id="months">
+            <button type="button" data-m="12">Dec</button><button type="button" data-m="1">Jan</button><button type="button" data-m="2">Feb</button><button type="button" data-m="3">Mar</button><button type="button" data-m="4">Apr</button>
+          </div>
+        </section>
+        <section class="sheet__card sheet__card--batches">
+          <p class="sheet__lbl">Select batch</p>
+          <div class="batches" id="batches"></div>
+        </section>
+      </div>
+      <div id="step2" hidden>
+        <section class="sheet__card sheet__card--sum">
+          <p class="sum__title">SELECTION SUMMARY</p>
+          <p class="sum__prog">LINGA SEVA REGISTRATION</p>
+          <div class="sum__row"><small>preferred date</small><strong id="sumDate">–</strong></div>
+        </section>
+      </div>
+    </div>
+    <footer class="sheet__cta">
+      <button type="button" class="cta1" id="cta1" disabled><span>Continue</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M10.2188 3.75L15.4688 9L10.2188 14.25M2.53125 9L15 9" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button type="button" class="cta2" id="cta2" hidden><span>continue to register</span><img src="img/sh_arrow_white.svg" alt="" width="18" height="18"></button>
+    </footer>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
